@@ -8,6 +8,8 @@ import { useNavigation } from "../../context/NavigationContext";
 import { ICONS } from "../../components/icons/icons";
 import ScrollableContent from "../../components/layout/ScrollableContent";
 import Box from "../../components/layout/Box";
+import List, { ListCellProps } from "../../components/layout/List";
+import ListItem, { makeListCell } from "../../components/layout/ListItem";
 import { moderateScale } from "react-native-size-matters";
 import { deleteAccount } from "../../services/apiClient";
 import { useAuth } from "../../context/AuthContext";
@@ -81,6 +83,27 @@ export default function SettingsScreen({ onBack, onEditPreferences, onChatSettin
     console.log("Notifications pressed");
   };
 
+  const preferenceItems: ListCellProps[] = [
+    makeListCell("edit-preferences", {
+      title: "Edit my prefrences",
+      logo: <EditIcon size={24} color={COLORS.primary2} />,
+      onPress: handleEditPreferences,
+      divider: true,
+    }),
+    makeListCell("chat-settings", {
+      title: "Chat settings",
+      logo: <ChatIcon size={24} color={COLORS.primary1} />,
+      onPress: handleChatSettings,
+      divider: true,
+    }),
+    makeListCell("notifications", {
+      title: "Notifications",
+      logo: <NotificationIcon size={24} color={COLORS.primary5} />,
+      onPress: handleNotifications,
+      divider: false,
+    }),
+  ];
+
   const handleDeleteAccount = async () => {
     Alert.alert(
       "Delete Account",
@@ -130,35 +153,7 @@ export default function SettingsScreen({ onBack, onEditPreferences, onChatSettin
       {/* My Preferences Section */}
       <Box title="My Prefrences" titleColor={COLORS.primary1}>
         <View style={styles.preferencesContent}>
-          {/* Edit my preferences */}
-          <TouchableOpacity style={styles.preferenceItem} onPress={handleEditPreferences}>
-            <View style={styles.preferenceIcon}>
-              <EditIcon size={40} color={COLORS.primary2} />
-            </View>
-            <AppText variant="bodyText" style={styles.preferenceText}>
-              Edit my prefrences
-            </AppText>
-          </TouchableOpacity>
-
-          {/* Chat settings */}
-          <TouchableOpacity style={styles.preferenceItem} onPress={handleChatSettings}>
-            <View style={styles.preferenceIcon}>
-              <ChatIcon size={40} color={COLORS.primary1} />
-            </View>
-            <AppText variant="bodyText" style={styles.preferenceText}>
-              Chat settings
-            </AppText>
-          </TouchableOpacity>
-
-          {/* Notifications */}
-          <TouchableOpacity style={styles.preferenceItem} onPress={handleNotifications}>
-            <View style={styles.preferenceIcon}>
-              <NotificationIcon size={40} color={COLORS.primary5} />
-            </View>
-            <AppText variant="bodyText" style={styles.preferenceText}>
-              Notifications
-            </AppText>
-          </TouchableOpacity>
+          <List data={preferenceItems} />
         </View>
       </Box>
 
@@ -224,15 +219,9 @@ const styles = StyleSheet.create({
   // Preferences Content
   preferencesContent: {
     width: "100%",
-    gap: SPACING.md,
     paddingVertical: SPACING.sm,
   },
-  preferenceItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: SPACING.md,
-    paddingVertical: SPACING.sm,
-  },
+
   preferenceIcon: {
     width: moderateScale(24),
     alignItems: "center",
