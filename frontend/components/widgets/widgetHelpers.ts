@@ -1,26 +1,33 @@
 import { COLORS } from "../../theme";
 import { SVG_DATA_URIS } from "../icons/svg-data-uris";
+import { ScheduledSession, Subtask, toggleSession } from "./taskHelpers";
 
-export interface Subtask {
-  id?: string;
-  title: string;
-  description?: string;
-  status?: string;
-  completed?: boolean;
-  order?: number;
-  duration?: number;
-}
-
-export interface ScheduledSession {
-  id?: string;
-  start?: string;
-  end?: string;
-  status?: string;
-  subtaskIndex?: number;
-  subtaskId?: string;
-  subtaskTitle?: string;
-  subtaskStatus?: string;
-}
+export {
+  Subtask,
+  ScheduledSession,
+  getSubtaskIdFromSession,
+  formatDate,
+  formatDateTime,
+  formatTimeRange,
+  getStatusStyle,
+  getImportanceLabel,
+  getEffortLabel,
+  formatDuration,
+  importanceColorIndex,
+  importanceIcon,
+  effortColor,
+  effortIcon,
+  getTaskTypeLabel,
+  getSessionLabel,
+  getSessionKey,
+  getTimeParts,
+  getColoredDataUri,
+  getCategoryDisplay,
+  computeTaskProgress,
+  sessionRowData,
+  toggleSubtask,
+  toggleSession,
+} from "./taskHelpers";
 
 export type WidgetEntranceProps = {
   entranceEnabled?: boolean;
