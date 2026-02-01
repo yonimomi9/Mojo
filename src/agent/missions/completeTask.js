@@ -61,6 +61,10 @@ const completeTaskMission = new LightMission({
           const reward = await awardTaskCompletionPoints(userId, result.task);
           pointsAwarded = reward.points;
           gamification = reward.gamification;
+          
+          // Save earnedPoints to the task
+          await taskService.updateTaskEarnedPoints(resolvedTaskId, pointsAwarded);
+          
           console.log(`[completeTaskMission] Awarded ${pointsAwarded} points to user ${userId}`);
         } catch (pointsError) {
           console.warn("[completeTaskMission] Failed to award points:", pointsError.message);
