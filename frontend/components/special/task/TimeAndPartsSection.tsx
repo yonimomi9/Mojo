@@ -16,7 +16,7 @@ import AppText from "../../common/AppText";
 import Input from "../../inputs/Input";
 import SliderComponent from "../../inputs/Slider";
 import Box from "../../layout/Box";
-import { Subtask } from "./taskFormTypes";
+import { Subtask } from "../../../screens/createEditTasks/components/taskFormTypes";
 
 interface Props {
   estimatedMinutes: string;
