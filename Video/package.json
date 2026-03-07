@@ -1,0 +1,18 @@
+{
+  "name": "mojo-video",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "node ./node_modules/@remotion/cli/remotion-cli.js studio src/index.ts --no-open",
+    "render": "node ./node_modules/@remotion/cli/remotion-cli.js render src/index.ts MojoChatLayers out/mojo-chat.mp4"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.300"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.300",
+    "typescript": "^5.8.0"
+  }
+}
